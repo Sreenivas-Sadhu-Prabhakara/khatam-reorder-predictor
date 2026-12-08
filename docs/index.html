@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Khatam — Reorder Predictor for kirana shops and sari-sari stores · Open MSME</title>
+<meta name="description" content="Free offline phone app for kirana shops and sari-sari stores: from the daily sales log it works out days of cover per item and prints a buy-before-next-beat list sized to the distributor's lead time and pack size.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Khatam — Reorder Predictor for kirana shops and sari-sari stores">
+<meta property="og:description" content="Days of cover per item and a buy-before-next-beat list, from the shop's own daily sales log. No forecast, no account, no cloud.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">reorder predictor</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Retail &amp; kirana · India + Philippines</div>
+      <h1>Khatam — know what runs out before the distributor comes</h1>
+      <p class="lede">The fast movers run out two days before the beat; the slow ones sit on the shelf for a month. Khatam (&ldquo;finished&rdquo;, &ldquo;sold out&rdquo;) reads the shop&rsquo;s own daily sales log, works out how many days each item will last, and prints a <strong>buy before next beat</strong> list sized to the lead time and the distributor&rsquo;s pack &mdash; not a fancy forecast.</p>
+      <div class="who">
+        <span class="pill">Owners restocking 50&ndash;300 core items on a weekly FMCG beat or distributor run</span>
+        <span class="pill reg">On-device only</span>
+        <span class="pill reg">No account</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>You keep a short daily log on the phone &mdash; what sold, what came in, and now and then a shelf count &mdash; typed in or pasted from a billing app. Khatam turns that log into three numbers per item and one list:</p>
+        <ul>
+          <li><strong>Stock on hand</strong> &mdash; the latest shelf count, plus what came in since, less what sold since.</li>
+          <li><strong>Daily rate</strong> &mdash; units sold in the last 28 days (your choice of window) divided by the days. A new item is averaged over its own days, not the full window.</li>
+          <li><strong>Days of cover</strong> &mdash; stock on hand divided by the daily rate, with the date it runs out.</li>
+          <li><strong>The buy list</strong> &mdash; for each item, what to order on the next beat so the shelf lasts until the delivery <em>after</em> that one, plus a few safety days, rounded up to whole cases. Items that will run out before the order even arrives go at the top in red; overstocked items are marked <em>skip</em>.</li>
+        </ul>
+        <p>Copy the list and hand it to the salesman, or paste it into a chat. The app never sends anything itself.</p>
+
+        <h2>Who it&rsquo;s for</h2>
+        <p>Kirana shops in India and sari-sari stores and small groceries in the Philippines that buy most of their stock from an FMCG distributor&rsquo;s salesman on a fixed weekly (or fortnightly) beat, and today decide what to reorder from memory while the salesman waits.</p>
+
+        <h2>The rule, in one line</h2>
+        <p>Order = daily rate &times; (days to the next beat + lead time + days between beats + safety days) &minus; stock on hand, rounded up to whole packs. Every number is shown on screen, so any line can be checked with a pencil.</p>
+
+        <h2>Worked example</h2>
+        <p>Tuesday 8 December. The salesman comes on Thursdays, goods arrive the next day, the beat is weekly, and the shop wants 2 safety days. So whatever is ordered on Thursday 10 December must last until Sunday 20 December &mdash; <strong>12 days from tonight</strong> (2 to the beat + 1 lead time + 7 to the next beat + 2 safety).</p>
+        <table class="breakdown">
+          <thead><tr><th>Item</th><th class="num">Rate</th><th class="num">On hand</th><th class="num">Cover</th><th class="num">Need</th><th class="num">Order</th></tr></thead>
+          <tbody>
+            <tr><td>Biscuits 70g, case of 24</td><td class="num">10/day</td><td class="num">20</td><td class="num">2.0 d</td><td class="num">120</td><td class="num">5 cases = 120</td></tr>
+            <tr><td>Matchbox, singly</td><td class="num">1/day</td><td class="num">2</td><td class="num">2.0 d</td><td class="num">12</td><td class="num">10</td></tr>
+            <tr><td>Shampoo sachet, singly</td><td class="num">2/day</td><td class="num">200</td><td class="num">100 d</td><td class="num">24</td><td class="num">skip</td></tr>
+          </tbody>
+        </table>
+        <p>Rate = units sold in the last 28 days &divide; 28. Need = rate &times; 12 days. Biscuits are 100 short, which rounds up to 5 cases of 24.</p>
+        <p>Biscuits and matchboxes both last 2 days, but the order lands in 3, so both are flagged <em>runs out before the order arrives</em> &mdash; the shop may want a top-up before Thursday. The shampoo holds far more than four weeks of stock, so it is marked skip. The copied list reads:</p>
+<pre><code>BUY LIST — Sri Ganesh Kirana
+Made Tue 8 Dec 2026
+Order on Thu 10 Dec · arrives Fri 11 Dec · lasts until Sun 20 Dec
+
+RUNS OUT BEFORE THE ORDER ARRIVES
+[ ] Biscuits 70g — 5 packs of 24 = 120 pcs (have 20, 2.0 days)
+[ ] Matchbox — 10 box (have 2, 2.0 days)
+
+Estimated cost: ₹1,080 (+ 1 item with no cost price)
+
+SKIP — OVERSTOCKED
+    Shampoo sachet (have 200, 99+ days)</code></pre>
+        <p>This exact example is a test in the repository (<code>test/buy_list_test.dart</code>), so the page and the app cannot drift apart.</p>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer. Connect an Android phone or start an emulator:</p>
+<pre><code>git clone https://github.com/sreenivas-sadhu-prabhakara/khatam-reorder-predictor.git
+cd khatam-reorder-predictor
+
+flutter pub get
+flutter run                  # on a connected phone or emulator
+flutter test                 # the reorder rule, the log, the importers, the screens
+flutter analyze
+
+flutter build apk --release  # Android</code></pre>
+        <p>The app opens empty; <em>Try the example shop</em> loads eight made-up items with four weeks of sales so you can see a full list straight away.</p>
+
+        <h2>What it stores</h2>
+        <p>One JSON document on the phone: your items, your log and your beat settings. No account, no server, no sync, no analytics, and no network calls. Copy the CSV from the buy list now and then if you want a backup.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat"><h3>Days of cover</h3><p>Per item, from your own log: on hand, daily rate, days left and the date it runs out.</p></div>
+        <div class="feat"><h3>Sized to the beat</h3><p>Orders cover until the delivery after next, plus safety days &mdash; set the beat day, interval and lead time once.</p></div>
+        <div class="feat"><h3>Whole cases</h3><p>Every order rounds up to the distributor&rsquo;s pack: a case of 24, an outer of 12, a strip of 16.</p></div>
+        <div class="feat"><h3>Runs-out first</h3><p>Items that will be empty before the order lands go to the top in red, so you know what needs a top-up.</p></div>
+        <div class="feat"><h3>Overstock flag</h3><p>Items holding more than four beats&rsquo; worth (your choice) are marked skip, so cash stops going into slow movers.</p></div>
+        <div class="feat"><h3>Paste, don&rsquo;t type</h3><p>Paste an item list or a sales log (date, item, quantity) from a billing app or a spreadsheet; every bad line is reported by number before anything is imported.</p></div>
+        <div class="feat"><h3>Cost of the order</h3><p>Optional cost price per unit gives an estimate of the cheque before the salesman writes it. Exact paise and centavos, no rounding drift.</p></div>
+        <div class="feat"><h3>Offline</h3><p>No account, no signal needed, nothing leaves the phone.</p></div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> It is <strong>not a forecast</strong>: the daily rate is a plain average of what you logged, so festivals, promotions, weather and season are not adjusted for. Days when the shelf stood empty count as days with no sales, so a fast mover that keeps running out looks slower than it really is &mdash; the runs-out flag is the hint to bump its safety days.</p>
+        <p>It does not track <strong>orders already placed but not delivered</strong>, expiry dates or batches, or <strong>several distributors with different beat days</strong> (one beat per shop). Quantities are whole units of whatever you call a unit. It does not read a billing app directly &mdash; you paste its export. It never places or sends an order.</p>
+        <p>There is <strong>no cloud backup and no sync</strong>: the log lives on one phone. No regulation applies to this internal stock tool, and it implements none.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

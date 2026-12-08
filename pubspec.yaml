@@ -1,0 +1,23 @@
+name: khatam
+description: "Reorder predictor for kirana shops and sari-sari stores: days of cover per SKU and a buy-before-next-beat list. Offline, on-device."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.0
+
+# One plugin, for the one thing the app cannot do itself: keep the shop's log
+# on the phone between launches. See the README.
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.5.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
